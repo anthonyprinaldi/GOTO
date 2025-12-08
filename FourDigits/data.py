@@ -14,4 +14,6 @@ training_examples = np.stack(
     axis=0
 )
 
+training_examples_scaled = training_examples.copy() * 0.67 + 0.5
+
 testing_examples = np.array([1, 1, 1, 1]).reshape(1, -1)

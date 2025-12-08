@@ -1,22 +1,23 @@
+import os
+
+import matplotlib.pyplot as plt
+import numpy as np
 import torch
 import torch.nn as nn
 import torch.optim
+from data import testing_examples, training_examples, training_examples_scaled
+from network import ExampleNetwork
 from torch.utils.data import DataLoader, TensorDataset
 from tqdm import tqdm
-import matplotlib.pyplot as plt
-import numpy as np
 
-from network import ExampleNetwork
-from data import training_examples, testing_examples
-
-import os
 os.makedirs("FourDigits/frames", exist_ok=True)
 
-#### CONFIG #### 
+#### CONFIG ####
 HIDDEN_DIM = 3
 LR=5e-3
 EPOCHS = 300
 BATCH_SIZE = 8
+SCALED_DATA = False
 #### END CONFIG ####
 
 fig = plt.figure(figsize=(12, 8))
@@ -112,7 +113,8 @@ def plot_weights(model, epoch, val):
     plt.pause(0.01)
 
 
-train_dataset = TensorDataset(torch.from_numpy(training_examples).to(dtype=torch.float32))
+train = training_examples if SCALED_DATA is False else training_examples_scaled
+train_dataset = TensorDataset(torch.from_numpy(train).to(dtype=torch.float32))
 train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True)
 
 val_dataset = TensorDataset(torch.from_numpy(testing_examples).to(dtype=torch.float32))
